@@ -420,9 +420,9 @@ function guideSteps(){
 const s = S.settings;
 return [
 {t:'tab', tab:'set', title:'1. 設定: 自分の目標時給と、月の施術可能時間', ex:'例：目標時給 2,000円 / 月の施術可能時間 80時間(週4日 × 1日5時間)。現金払いだけなら、決済手数料は入力不要です。', done: s.hourly>0 && s.hours>0},
-{tab:'exp', title:'2. 出費: 毎月かかる固定費', ex:'例：家賃 60,000円・駐車場 10,000円・水道光熱費 40,000円(月額)。', done: S.expenses.some(e=>e.amount>0 && exIncluded(e.group))},
-{tab:'mat', title:'3. 材料: 購入金額と容量', ex:'例：ベースジェル 12,800円 / 25g。「よく使う材料」のボタンで追加できます。', done: S.materials.some(m=>m.price>0 && m.qty>0)},
-{tab:'menu', title:'4. メニュー: 価格・時間・使う材料', ex:'例：ワンカラー 5,500円・90分。ベースジェル0.25g + カラージェル0.5g + トップジェル0.4g にチェック。', done: S.menus.some(m=>m.price>0 && m.minutes>0 && m.lines.length>0)},
+{tab:'exp', title:'2. 出費: 毎月かかる固定費', ex:'例：家賃 20,000円・駐車場 10,000円・水道光熱費 10,000円(月額)。', done: S.expenses.some(e=>e.amount>0 && exIncluded(e.group))},
+{tab:'mat', title:'3. 材料: 購入金額と容量', ex:'例：ベースジェル 3,520円(税込) / 4g。「よく使う材料」のボタンで追加できます。', done: S.materials.some(m=>m.price>0 && m.qty>0)},
+{tab:'menu', title:'4. メニュー: 価格・時間・使う材料', ex:'例：ハンドワンカラー 5,500円・90分。ベースジェル0.25g + カラージェル0.5g + トップジェル0.4ml にチェック。', done: S.menus.some(m=>m.price>0 && m.minutes>0 && m.lines.length>0)},
 {tab:'price', title:'5. 価格: 近隣の相場と比べる', ex:'例：近隣サロンの同じメニューの価格を入れて、利益と必要件数を見る。', done: S.menus.some(m=>m.market>0)}
 ];
 }
@@ -445,7 +445,7 @@ const s = S.settings;
 const guide = guideHtml();
 if(!S.menus.length){
 return guide + `<div class="card"><button class="btn secondary full" data-act="sample">サンプルを入れて試す</button>
-<p class="hint">サンプルには、ネイルサロンの価格の例(ワンカラー5,500円・フット8,000円・耳つぼ6個3,300円など)が入ります。内容を見て、ご自身の数字に書き換えてください。</p></div>`;
+<p class="hint">サンプルには、ネイルサロンの価格の例(ハンドワンカラー5,500円・フット7,700円など)が入ります。内容を見て、ご自身の数字に書き換えてください。</p></div>`;
 }
 let h = guide;
 const warns = [];
@@ -601,7 +601,7 @@ function matLiveHtml(m){
 return m.qty>0 ? `1${esc(m.unit||'')}あたり <b>${fmtN(m.price/m.qty)}円</b>` : '容量を入れると、1あたりの金額が出ます';
 }
 function renderMat(){
-const common = [['ベースジェル','g',0.25],['カラージェル','g',0.5],['トップジェル','g',0.4],['プレップ','ml',0.8],['クリーナー','ml',1],['ジェルリムーバー','ml',10],['ファイル','枚'],['バッファー','枚'],['コットン・ワイプ','枚'],['キューティクルオイル','ml'],['ネイルパーツ','個'],['耳つぼシール','個'],['巻き爪補正材','枚']];
+const common = [['ベースジェル','g',0.25],['カラージェル','g',0.5],['トップジェル','g',0.4],['プレップ','ml',0.8],['クリーナー','ml',1],['ジェルリムーバー','ml',10],['ファイル','枚'],['バッファー','枚'],['コットン・ワイプ','枚'],['キューティクルオイル','ml'],['ネイルパーツ','個'],['巻き爪補正材','枚']];
 let h = `<div class="card"><p class="hint" style="margin:0 0 10px;">ジェル・ファイル・コットンなど、施術で使うものの<b>購入した金額</b>と<b>容量</b>を入れます。例：ジェル 2,200円 / 25 g。</p>
 <h3 style="margin-top:0;">よく使う材料をワンタップで追加</h3>
 <div class="rowActions" style="margin-top:0;">${common.map(([n,u,g])=>`<button class="btn secondary small" data-act="addMat" data-n="${esc(n)}" data-u="${esc(u)}" data-g="${g||''}">＋ ${esc(n)}</button>`).join('')}</div>
@@ -611,7 +611,7 @@ S.materials.forEach(m=>{
 h += `<div class="card" data-card="mat:${m.id}">
 <label class="f"><span class="l">材料名</span>${textInput('mat',m.id,'name',m.name,'例：ベースジェル')}</label>
 <div class="grid2">
-<label class="f"><span class="l">購入金額(円・税込)</span>${numInput('mat',m.id,'price',m.price,'例：12800')}</label>
+<label class="f"><span class="l">購入金額(円・税込)</span>${numInput('mat',m.id,'price',m.price,'例：3520')}</label>
 <label class="f"><span class="l">容量(数量)</span>${numInput('mat',m.id,'qty',m.qty,'例：25')}</label>
 </div>
 <label class="f"><span class="l">単位</span>${textInput('mat',m.id,'unit',m.unit,'例：g ・ ml ・ 枚 ・ 個',10)}</label>
@@ -1166,23 +1166,22 @@ function sampleData(){
 const d = defaultState();
 d.settings = {hourly:2000, round:100, hours:80, payMode:'card', fee:2.5, place:0, tax:'none', taxRate:10, margin:30, costMax:20};
 d.materials = [
-{id:1,name:'ベースジェル',price:12800,qty:25,unit:'g',guide:0.25},
-{id:2,name:'カラージェル',price:3200,qty:4,unit:'g',guide:0.5},
-{id:3,name:'トップジェル',price:12800,qty:25,unit:'g',guide:0.4},
+{id:1,name:'ベースジェル',price:3520,qty:4,unit:'g',guide:0.25},
+{id:2,name:'カラージェル',price:1581,qty:3,unit:'g',guide:0.5},
+{id:3,name:'トップジェル',price:4719,qty:29.6,unit:'ml',guide:0.4},
 {id:4,name:'プレップ',price:2400,qty:1000,unit:'ml',guide:0.8},
 {id:5,name:'クリーナー',price:2400,qty:1000,unit:'ml',guide:1},
-{id:6,name:'耳つぼシール(貴宝石パワーシール小)',price:2240,qty:32,unit:'個',guide:0}];
+{id:6,name:'ネイルパーツ',price:330,qty:1,unit:'個',guide:0}];
 d.materials.forEach(m=>{ m.samples = []; m.records = []; });
 const gel = [{matId:1,amount:0.25},{matId:2,amount:0.5},{matId:3,amount:0.4},{matId:4,amount:0.8},{matId:5,amount:1}];
 d.menus = [
-{id:7,name:'ワンカラー(ハンド)',price:5500,market:0,minutes:90,other:0,count:34,lines:gel.map(x=>({...x}))},
-{id:8,name:'フット',price:8000,market:0,minutes:90,other:0,count:17,lines:gel.map(x=>({...x}))},
-{id:9,name:'耳つぼ6個',price:3300,market:0,minutes:30,other:0,count:52,lines:[{matId:6,amount:6}]}];
+{id:7,name:'ハンドワンカラー',price:5500,market:0,minutes:90,other:0,count:34,lines:gel.map(x=>({...x}))},
+{id:8,name:'フット',price:7700,market:0,minutes:90,other:0,count:17,lines:gel.map(x=>({...x}))}];
 d.coupons = [];
 d.expenses = [
-{id:10,group:'rent',name:'家賃',amount:60000,per:'m',goal:null},
+{id:10,group:'rent',name:'家賃',amount:20000,per:'m',goal:null},
 {id:11,group:'rent',name:'駐車場',amount:10000,per:'m',goal:null},
-{id:12,group:'util',name:'水道光熱費(電気・水道・ガス)',amount:40000,per:'m',goal:null}];
+{id:12,group:'util',name:'水道光熱費(電気・水道・ガス)',amount:10000,per:'m',goal:null}];
 d.exOff = ['mat'];
 d.idc = 13;
 return d;
